@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ed's Blog</title>
+<style>
+  body { background:#000; color:#fff; font-family:"Times New Roman",serif; text-align:center; }
+  h1, a { color:#d00; }
+  svg { width:100%; max-width:400px; border:4px ridge #d00; }
+</style>
+</head>
+<body>
+<h1>Ed's Blog!</h1>
+
+<svg id="scene" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#fff"/>
+  <ellipse cx="200" cy="150" rx="55" ry="28" fill="#fff" stroke="#000" stroke-width="6"/>
+  <g id="eye">
+    <circle cx="200" cy="150" r="17" fill="#d00"/>
+    <circle cx="200" cy="150" r="8" fill="#000"/>
+  </g>
+  <path fill="#000" d="M0 0H400V30H0Z M0 34H400V64H0Z M0 68H400V92H0Z
+    M0 96H110Q200 70 290 96H400V122H290Q200 96 110 122H0Z
+    M0 126H110V148H0Z M290 126H400V148H290Z
+    M0 152H110V174H0Z M290 152H400V174H290Z
+    M0 178H110Q200 204 290 178H400V204H290Q200 230 110 204H0Z
+    M0 208H400V232H0Z M0 236H400V266H0Z M0 270H400V300H0Z"/>
+</svg>
+
+<hr>
+<p><a href="entry1.html">First entry</a></p>
+
+<script>
+  const scene = document.getElementById("scene");
+  const eye = document.getElementById("eye");
+  addEventListener("pointermove", e => {
+    const p = new DOMPoint(e.clientX, e.clientY)
+      .matrixTransform(scene.getScreenCTM().inverse());
+    const x = Math.max(-28, Math.min(28, (p.x - 200) / 5));
+    const y = Math.max(-8, Math.min(8, (p.y - 150) / 8));
+    eye.setAttribute("transform", `translate(${x} ${y})`);
+  });
+</script>
+</body>
+</html>
