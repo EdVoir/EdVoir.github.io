@@ -4,5 +4,6 @@ window.POSTS = [
     "date": "2026-12-27",
     "title": "Hello world!",
     "body": "Hi everyone. This is Ed's blog!"
-  };
+  }
+  ];
 
