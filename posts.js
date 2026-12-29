@@ -8,6 +8,17 @@ window.POSTS = [
 ];
 window.POSTS = [
   {
+    "id": "entry-my6u0xph",
+    "date": "2026-12-27",
+    "title": "Hello world!",
+    "body": "This is Ed's first post! Hi all!",
+    "comments": [
+      { "name": "Stranger_010", "date": "2026-12-28 11:03 PM", "text": "Dork..." }
+    ]
+  }
+];
+window.POSTS = [
+  {
     "id": "entry-my6u8gpe",
     "date": "2026-12-27",
     "title": "Funny Joke",
