@@ -41,11 +41,12 @@ footer{text-align:center;color:var(--dim);font-size:14px}
 <footer>Best viewed with the lights off.</footer>
 </div>
 <script src="entries.js"></script>
+<script src="posts.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 const view=$('view');
-const posts=window.ENTRIES||[];
+const posts=window.POSTS||window.ENTRIES||[];
 function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))k.startsWith('on')?n[k]=v:n.setAttribute(k,v);n.append(...kids);return n}
 function rich(text){
   const box=el('div',{class:'text'});
